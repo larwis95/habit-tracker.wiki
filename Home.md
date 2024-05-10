@@ -5,7 +5,7 @@ Habit Tracker API documentation.
 Gets the user based on the current session user_id.\
 Return a JSON object that looks like:
 
-```
+```JSON
 {
     "username": "(usernamedata)",
     "email": "(emaildata)",
@@ -14,7 +14,7 @@ Return a JSON object that looks like:
 ```
 ## POST `/api/users`
 Creates a new user data. When used in javascript you should JSON.stringify an object that looks like this:
-```
+```JSON
 {
     "username": "(usernamedata)",
     "email": "(emaildata)",
@@ -23,7 +23,7 @@ Creates a new user data. When used in javascript you should JSON.stringify an ob
 ```
 ## POST `/api/users/login`
 Makes a post request to login a user. You should JSON.stringify a object that looks this:
-```
+```JSON
 {
     "email": "(emaildata)",
     "password": "(passworddata)"
