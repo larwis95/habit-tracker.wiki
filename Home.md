@@ -13,7 +13,7 @@ Return a JSON object that looks like:
 }
 ```
 ## POST `/api/users`
-Creates a new user data. When used in javascript you should JSON.stringify an object that looks like this:\
+Creates a new user data. When used in javascript you should JSON.stringify an object that looks like this:
 ```
 {
     "username": "(usernamedata)",
@@ -22,7 +22,7 @@ Creates a new user data. When used in javascript you should JSON.stringify an ob
 }
 ```
 ## POST `/api/users/login`
-Makes a post request to login a user. You should JSON.stringify a object that looks this:\
+Makes a post request to login a user. You should JSON.stringify a object that looks this:
 ```
 {
     "email": "(emaildata)",
