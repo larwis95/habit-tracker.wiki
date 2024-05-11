@@ -86,4 +86,19 @@ Makes a get request for all habits. Returns a JSON object that looks like this:
 	}
 ]
 ```
+Example usage in JavaScript:
+```JavaScript
+const getAllHabits = async () => {
+  const response = await fetch('/api/habits');
+  if (response.ok) {
+    const habits = await response.json();
+    return habits;
+  } else {
+    thrown new Error('Failed to get habits!'
+  }
+};
+```
+  
+
+      
 
