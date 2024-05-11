@@ -94,7 +94,7 @@ const getAllHabits = async () => {
     const habits = await response.json();
     return habits;
   } else {
-    thrown new Error('Failed to get habits!'
+    thrown new Error('Failed to get habits!');
   }
 };
 ```
@@ -130,8 +130,34 @@ const getUserHabits = async () => {
     const habits = await response.json();
     return habits;
   } else {
-    thrown new Error('Failed to get habits!'
+    thrown new Error('Failed to get habits!');
   }
+};
+```
+## GET `api/habits/:id`
+Returns a habit based on habit id from the database. Returns a JSON object:
+```JSON
+{
+	"id": 1,
+	"habit_name": "Read a book",
+	"habit_description": "Read a book for 30 minutes",
+	"user_id": 1,
+	"scheduled_date": "2021-06-01T00:00:00.000Z",
+	"completed_date": null
+}
+```
+Example usage in JavaScript:
+```JavaScript
+const getHabitById = async (id) => {
+  const response = await fetch(`/api/habits/${id}`);
+  if (response.ok) {
+    const habits = await response.json();
+    return habits;
+  } else {
+    thrown new Error('Failed to get habit!');
+  }
+
+const habit = getHabitById(1);
 };
 ```
 
