@@ -183,7 +183,7 @@ const handleCreateHabit = async (event) => {
   const scheduled_date = new Date(dateText);
   const response = await fetch('api/habits/', {
     method: 'POST',
-    body: JSON.stringify({ habit_name, description, scheduled_date }),
+    body: JSON.stringify({ habit_name, habit_description, scheduled_date }),
     headers: { "Content-Type": "application/json" }
   });
   if (response.ok) {
