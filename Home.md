@@ -230,8 +230,103 @@ const deleteHabit = async (id) => {
 };
 ```
 
+# Pets
+## GET `api/pets/`
+GET request for all pets, returns a JSON Object:
+```JSON
+[
+	{
+		"id": 1,
+		"pet_name": "Buddy",
+		"pet_health": 5,
+		"pet_state": 1,
+		"user_id": 1
+	},
+	{
+		"id": 2,
+		"pet_name": "Charizard",
+		"pet_health": 4,
+		"pet_state": 2,
+		"user_id": 2
+	},
+	{
+		"id": 3,
+		"pet_name": "Pikachu",
+		"pet_health": 3,
+		"pet_state": 3,
+		"user_id": 3
+	},
+	{
+		"id": 4,
+		"pet_name": "Squirtle",
+		"pet_health": 2,
+		"pet_state": 4,
+		"user_id": 4
+	}
+]
+```
+Example Usage in JavaScript:
+```JavaScript
+const getAllPets = async () =>
+  const response = fetch('/api/pets');
+  if (response.ok) {
+  const pets = await response.json();
+  console.log(pets);
+  } else {
+  console.log('Could get pets!');
+  }
+};
+```
+## GET `api/pets/user`
+GET request for the pet from the req.session.user_id, returns a JSON object:
+```JSON
+	{
+		"id": 1,
+		"pet_name": "Buddy",
+		"pet_health": 5,
+		"pet_state": 1,
+		"user_id": 1
+	}
+```
+Example usage in JavaScript:
+```JavaScript
+const getUserPet = async () =>
+  const response = fetch('/api/pets/user');
+  if (response.ok) {
+  const pets = await response.json();
+  console.log(pets);
+  } else {
+  console.log('Could get user pet!');
+  }
+};
+```
+## POST `api/pets`
+POST request to create a pet, uses the req.session.user_id for the user_id field for the pet. Should pass a JSON object that looks like:
+```JSON
+  {
+    "pet_name": "Buddy",
+  },
+```
+pet_health is by default 5.
+pet_state is by default 1.
+
+Example usage in JavaScript:
+```JavaScript
+const createPet = async () => {
+  const pet_name = document.querySelector('#petName").value
+  const response = fetch('api/pets/user', {
+    method: 'POST',
+    body: JSON.stringify({ pet_name }),
+    headers: { "Content-Type": "application/json" }
+  });
+  console.log(`Successfully created pet ${pet_name}.`)
+};
+```
 
 
+    
+
+  
   
 
       
