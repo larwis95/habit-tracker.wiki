@@ -192,6 +192,30 @@ const handleCreateHabit = async (event) => {
 };
 ```
 
+## PUT `api/habits/:id`
+PUT request to update values in a habit by habit id. Should pass a JSON object that modifies a habit field like:
+```JSON
+{
+  "habit_description": "change the description"
+}
+```
+
+Example usage in JavaScript:
+```JavaScript
+const updateHabitDescription = async (id) => {
+  const habit_description = document.querySelector('#habitDescription').value;
+  const response = await fetch(`api/habits/${id}`, {
+   method: "PUT",
+   body: JSON.stringify({ habit_description }),
+   headers: { "Content-Type": "application/json" }
+  });
+  if (response.ok) {
+    console.log('Habit description updated!');
+  }
+};
+```
+   
+
 
 
   
