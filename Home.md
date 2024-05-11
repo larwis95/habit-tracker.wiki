@@ -268,7 +268,7 @@ GET request for all pets, returns a JSON Object:
 Example Usage in JavaScript:
 ```JavaScript
 const getAllPets = async () =>
-  const response = fetch('/api/pets');
+  const response = await fetch('/api/pets');
   if (response.ok) {
   const pets = await response.json();
   console.log(pets);
@@ -291,12 +291,12 @@ GET request for the pet from the req.session.user_id, returns a JSON object:
 Example usage in JavaScript:
 ```JavaScript
 const getUserPet = async () =>
-  const response = fetch('/api/pets/user');
+  const response = await fetch('/api/pets/user');
   if (response.ok) {
   const pets = await response.json();
   console.log(pets);
   } else {
-  console.log('Could get user pet!');
+  console.log('Couldn't get user pet!');
   }
 };
 ```
@@ -314,14 +314,50 @@ Example usage in JavaScript:
 ```JavaScript
 const createPet = async () => {
   const pet_name = document.querySelector('#petName").value
-  const response = fetch('api/pets/user', {
+  const response = await fetch('api/pets/user', {
     method: 'POST',
     body: JSON.stringify({ pet_name }),
     headers: { "Content-Type": "application/json" }
   });
-  console.log(`Successfully created pet ${pet_name}.`)
+  console.log(`Successfully created pet ${pet_name}.`);
 };
 ```
+## PUT `api/pets`
+PUT request to edit a pet's fields. Uses the req.session.user_id for the user_id. Should pass a JSON object that looks like:
+```JSON
+  {
+    "pet_health": 4,
+    "pet_state": 2
+  },
+```
+Example usage in JavaScript:
+```JavaScript
+const updatePetHealth = async (health) => {
+  const response = await fetch('api/pets', {
+    method: 'PUT',
+    body: JSON.stringify({ pet_health: health }),
+    headers: { "Content-Type": "application/json" }
+  });
+  console.log(`Successfully updated pet health to ${health}.`);
+};
+```
+
+## DELETE `api/pets`
+DELETE request to remove a pet from the DB. Uses req.session.user_id to find the pet.
+
+```JavaScript
+const petDied = () => {
+  const response = await fetch('api/pets', {
+    method: 'DELETE'
+  });
+  if (response.ok) {
+   console.log(`Oh no, the pet died!`);
+  } else {
+  console.log('Couldn't find pet');
+  }
+};
+```
+
 
 
     
