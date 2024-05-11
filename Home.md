@@ -32,5 +32,58 @@ Makes a post request to login a user. You should JSON.stringify a object that lo
 
 # Habits
 
-
+## GET `/api/habits`
+Makes a get request for all habits. Returns a JSON object that looks like this:
+```JSON
+[
+	{
+		"id": 1,
+		"habit_name": "Read a book",
+		"habit_description": "Read a book for 30 minutes",
+		"user_id": 1,
+		"scheduled_date": "2021-06-01T00:00:00.000Z",
+		"completed_date": null
+	},
+	{
+		"id": 2,
+		"habit_name": "Exercise",
+		"habit_description": "Exercise for 45 minutes",
+		"user_id": 1,
+		"scheduled_date": "2021-06-01T00:00:00.000Z",
+		"completed_date": "2021-05-01T00:00:00.000Z"
+	},
+	{
+		"id": 3,
+		"habit_name": "Meditate",
+		"habit_description": "Meditate for 15 minutes",
+		"user_id": 3,
+		"scheduled_date": "2021-06-01T00:00:00.000Z",
+		"completed_date": null
+	},
+	{
+		"id": 4,
+		"habit_name": "Read a book",
+		"habit_description": "Read a book for 30 minutes",
+		"user_id": 2,
+		"scheduled_date": "2021-06-01T00:00:00.000Z",
+		"completed_date": null
+	},
+	{
+		"id": 5,
+		"habit_name": "Exercise",
+		"habit_description": "Exercise for 45 minutes",
+		"user_id": 2,
+		"scheduled_date": "2021-06-01T00:00:00.000Z",
+		"completed_date": null
+	},
+	{
+		"id": 6,
+		"habit_name": "Meditate",
+		"habit_description": "Meditate for 15 minutes",
+		"user_id": 4,
+		"scheduled_date": "2021-06-01T00:00:00.000Z",
+		"completed_date": null
+	}
+]
+```
 
