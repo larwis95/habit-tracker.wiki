@@ -161,6 +161,39 @@ const getHabitById = async (id) => {
 const habit = getHabitById(1);
 ```
 
+## POST `api/habits`
+Creates a habit by supplying a JSON object that looks like:
+```JSON
+  {
+    "habit_name": "Read a book",
+    "habit_description": "Read a book for 30 minutes",
+    "scheduled_date": "2021-06-01T00:00:00.000Z",
+  }
+```
+user_id will be acquired from the req.session.user_id./
+
+completed_date will by default be NULL.
+
+Example usage in JavaScript:
+```JavaScript
+const handleCreateHabit = async (event) => {
+  const habit_name = document.querySelector('#habitName').value;
+  const habit_description = document.querySelector('#habitDescription').value;
+  const dateText = document.querySelector('#habitDate').value;
+  const scheduled_date = new Date(dateText);
+  const response = await fetch('api/habits/', {
+    method: 'POST',
+    body: JSON.stringify({ habit_name, description, scheduled_date },
+    headers: { "Content-Type": "application/json" }
+  });
+  if (response.ok) {
+    console.log('Habit created!');
+  }
+};
+```
+
+
+
   
 
       
