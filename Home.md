@@ -98,6 +98,43 @@ const getAllHabits = async () => {
   }
 };
 ```
+
+## GET `/api/habits/user`
+Gets all habits based on current req.session.user_id, returns a JSON object:
+
+```JSON
+[
+	{
+		"id": 1,
+		"habit_name": "Read a book",
+		"habit_description": "Read a book for 30 minutes",
+		"user_id": 1,
+		"scheduled_date": "2021-06-01T00:00:00.000Z",
+		"completed_date": null
+	},
+	{
+		"id": 2,
+		"habit_name": "Exercise",
+		"habit_description": "Exercise for 45 minutes",
+		"user_id": 1,
+		"scheduled_date": "2021-06-01T00:00:00.000Z",
+		"completed_date": "2021-05-01T00:00:00.000Z"
+	},
+]
+```
+Example usage in JavaScript:
+```JavaScript
+const getUserHabits = async () => {
+  const response = await fetch('/api/habits/user');
+  if (response.ok) {
+    const habits = await response.json();
+    return habits;
+  } else {
+    thrown new Error('Failed to get habits!'
+  }
+};
+```
+
   
 
       
