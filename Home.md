@@ -214,7 +214,21 @@ const updateHabitDescription = async (id) => {
   }
 };
 ```
-   
+
+## DELETE `api/habits/:id`
+DELETE request to delete a habit based on id.
+
+Example JavaScript Usage:
+```JavaScript
+const deleteHabit = async (id) => {
+  const response = await fetch(`api/habits/${id}`, {
+   method: "DELETE",
+  });
+  if (response.ok) {
+    console.log(`Deleted habit, ${id});
+  }
+};
+```
 
 
 
