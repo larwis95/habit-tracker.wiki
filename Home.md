@@ -156,9 +156,9 @@ const getHabitById = async (id) => {
   } else {
     thrown new Error('Failed to get habit!');
   }
+};
 
 const habit = getHabitById(1);
-};
 ```
 
   
