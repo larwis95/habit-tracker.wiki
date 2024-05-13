@@ -358,6 +358,104 @@ const petDied = () => {
 };
 ```
 
+# Dates
+
+## GET `api/dates`
+Returns the current date in MM/dd/yyyy format. Uses date-fns for the formating. Should return a JSON string that looks like:
+```JSON
+"05/13/2024"
+```
+Example usage in JavaScript
+```JavaScript
+const getCurrentDate = async () => {
+  const response = await fetch('api/dates');
+  if (response.ok) {
+    const date = response.json();
+    return date;
+  } else {
+  throw new Error('Error getting date');
+  }
+};
+```
+## GET `api/dates/time`
+Returns the current local time in 24:00 clock format using date-fns, should return a JSON string looking like:
+```JSON
+"00:52:17"
+```
+Example usage in JavaScript:
+```JavaScript
+const getCurrentTime = async () => {
+  const response = await fetch('api/dates/time');
+  if (response.ok) {
+    const time = response.json();
+    return time;
+  } else {
+  throw new Error('Error getting current time');
+  }
+};
+## GET `api/dates/week`
+Returns an array that contains the dates of the current week starting on Monday as day 1 at index[0]. Should return a JSON object looking like:
+```JSON
+[
+	"2024-05-13T04:00:00.000Z",
+	"2024-05-14T04:00:00.000Z",
+	"2024-05-15T04:00:00.000Z",
+	"2024-05-16T04:00:00.000Z",
+	"2024-05-17T04:00:00.000Z",
+	"2024-05-18T04:00:00.000Z",
+	"2024-05-19T04:00:00.000Z"
+]
+```
+Example usage in JavaScript:
+```JavaScript
+const getCurrentWeek = async () => {
+  const response = await fetch('api/dates/week');
+  if (response.ok) {
+    const week = response.json();
+    return week;
+  } else {
+  throw new Error('Error getting current week');
+  }
+};
+
+const setMondayDate = async () => {
+  const week = await getCurrentWeek();
+  const monday = week[0];
+  console.log(`Today is Monday the date is: ${monday}`);
+};
+```
+## POST `api/dates/compare`
+Creates a POST request to compare two dates. Using a JSON object with date1, and date2 as keys. The date1 is compared to date2 and if date1 is before the second date it returns true, if not it returns false. Example JSON object:
+```JSON
+{
+	"date1": "05-06-2024",
+	"date2": "05-07-2024"
+}
+```
+Which will return:
+```JSON
+true
+```
+Example usage in JavaScript:
+```JavaScript
+const compareDates = async (date1, date2) => {
+  const response = await fetch('api/dates/compare', {
+    method: 'PUT',
+    body: JSON.stringify({ date1, date2 }),
+    headers: { "Content-Type": "application/json" }
+  });
+  if (response.ok) {
+    const result = await response.json();
+    return result;
+  } else {
+  throw new Error('Error comparing dates');
+  }
+};
+```
+
+
+
+
 
 
     
