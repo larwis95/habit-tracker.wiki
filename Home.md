@@ -393,6 +393,7 @@ const getCurrentTime = async () => {
   throw new Error('Error getting current time');
   }
 };
+```
 ## GET `api/dates/week`
 Returns an array that contains the dates of the current week starting on Monday as day 1 at index[0]. Should return a JSON object looking like:
 ```JSON
